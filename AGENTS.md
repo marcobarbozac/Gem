@@ -4,9 +4,9 @@ Manual de trabajo para cualquier agente (o persona) que toque este repositorio. 
 
 ## Qué es
 
-**gema-ds** es el design system de **gema**, una app de salud. En gema, cada persona tiene su portal con sus recetas y medicación, sus análisis y chequeos, sus citas, sus consultas grabadas con notas, un agente de IA con el que hablar de cómo se siente, sus objetivos de revisiones anuales (vista, dientes, medicina general) y un panel de datos y métricas.
+**gema DS** es el design system de **gema**, una app de salud. En gema, cada persona tiene su portal con sus recetas y medicación, sus análisis y chequeos, sus citas, sus consultas grabadas con notas, un agente de IA con el que hablar de cómo se siente, sus objetivos de revisiones anuales (vista, dientes, medicina general) y un panel de datos y métricas.
 
-gema-ds reúne los fundamentos (tokens), los componentes y los patrones con los que se construye la interfaz de gema. Más contexto en [README.md](./README.md).
+gema DS reúne los fundamentos (tokens), los componentes y los patrones con los que se construye la interfaz de gema. Más contexto en [README.md](./README.md).
 
 ## Tecnología
 
