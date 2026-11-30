@@ -1,0 +1,4 @@
+/* theme(static) hace que Tailwind publique todas sus variables de tema
+   (colores, radios, tamaños de texto…) aunque no se usen en ninguna clase.
+   Así la página puede leerlas y enseñarlas. */
+@import "tailwindcss" theme(static);
