@@ -21,37 +21,34 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const PorDefecto: Story = { name: 'Por defecto' }
+export const Default: Story = {}
 
-export const ConAyuda: Story = {
-  name: 'Con ayuda',
+export const WithHint: Story = {
   args: { label: 'Correo', hint: 'Te avisaremos de tus citas aquí.', placeholder: '' },
 }
 
-export const ConIcono: Story = {
-  name: 'Con icono',
+export const WithIcon: Story = {
   args: { label: 'Buscar', icon: IconSearch, placeholder: 'Medicamento, cita…' },
 }
 
-export const Obligatorio: Story = {
+export const Required: Story = {
   args: { required: true },
 }
 
-export const ConError: Story = {
-  name: 'Con error',
+export const WithError: Story = {
   args: { label: 'Dosis', defaultValue: 'dos', error: 'Escribe la dosis en mg.' },
 }
 
-export const Desactivado: Story = {
+export const Disabled: Story = {
   args: { disabled: true, defaultValue: 'No editable' },
 }
 
-export const Tamaños: Story = {
+export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-col gap-4">
-      <Input {...args} size="sm" label="Pequeño (sm)" />
-      <Input {...args} size="md" label="Mediano (md)" />
-      <Input {...args} size="lg" label="Grande (lg)" />
+      <Input {...args} size="sm" label="Small (sm)" />
+      <Input {...args} size="md" label="Medium (md)" />
+      <Input {...args} size="lg" label="Large (lg)" />
     </div>
   ),
 }

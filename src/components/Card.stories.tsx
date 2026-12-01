@@ -29,19 +29,17 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const ConBorde: Story = { name: 'Con borde (outline)' }
+export const Outline: Story = {}
 
-export const ConSombra: Story = {
-  name: 'Con sombra (elevated)',
+export const Elevated: Story = {
   args: { variant: 'elevated' },
 }
 
-export const ConIcono: Story = {
-  name: 'Con icono',
+export const WithIcon: Story = {
   args: { icon: IconPill },
 }
 
-export const Completa: Story = {
+export const Complete: Story = {
   args: {
     icon: IconPill,
     actions: (
@@ -57,8 +55,7 @@ export const Completa: Story = {
   },
 }
 
-export const SoloContenido: Story = {
-  name: 'Solo contenido',
+export const ContentOnly: Story = {
   args: {
     title: undefined,
     description: undefined,
@@ -66,7 +63,7 @@ export const SoloContenido: Story = {
   },
 }
 
-export const Cita: Story = {
+export const Appointment: Story = {
   args: {
     variant: 'elevated',
     icon: IconCalendar,
