@@ -31,6 +31,10 @@ const variantClasses: Record<ButtonVariant, string> = {
     'bg-red-700 text-white hover:bg-red-800 active:bg-red-900 focus-visible:outline-red-700',
 }
 
+// Desactivado: gris claro de fondo con texto gris algo más oscuro, igual en todas las variantes.
+// Así no se confunde con "cargando", que conserva el color de su variante.
+const disabledClasses = 'cursor-not-allowed bg-gray-200 text-gray-500'
+
 const sizeClasses: Record<ButtonSize, string> = {
   sm: 'h-8 gap-1.5 px-3 text-sm',
   md: 'h-10 gap-2 px-4 text-sm',
@@ -67,8 +71,9 @@ export function Button({
       className={[
         'inline-flex shrink-0 items-center justify-center rounded-full font-medium whitespace-nowrap transition-colors',
         'focus-visible:outline-2 focus-visible:outline-offset-2',
-        'disabled:cursor-not-allowed disabled:opacity-50',
-        variantClasses[variant],
+        disabled
+          ? disabledClasses
+          : variantClasses[variant] + (loading ? ' cursor-wait' : ''),
         sizeClasses[size],
         !children ? 'aspect-square px-0' : '',
         fullWidth ? 'w-full' : '',
