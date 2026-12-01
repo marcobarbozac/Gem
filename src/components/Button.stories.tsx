@@ -29,8 +29,7 @@ export const Danger: Story = {
   args: { variant: 'danger', children: 'Eliminar', icon: IconTrash },
 }
 
-export const ConIcono: Story = {
-  name: 'Con icono',
+export const WithIcon: Story = {
   render: (args) => (
     <div className="flex gap-3">
       <Button {...args} icon={IconPlus} />
@@ -42,37 +41,35 @@ export const ConIcono: Story = {
 }
 
 /** Sin texto: necesita `aria-label` para los lectores de pantalla. */
-export const SoloIcono: Story = {
-  name: 'Solo icono',
+export const IconOnly: Story = {
   args: { icon: IconPlus, children: undefined, 'aria-label': 'Añadir' },
 }
 
-export const Tamaños: Story = {
+export const Sizes: Story = {
   render: (args) => (
     <div className="flex items-center gap-3">
       <Button {...args} size="sm">
-        Pequeño (sm)
+        Small (sm)
       </Button>
       <Button {...args} size="md">
-        Mediano (md)
+        Medium (md)
       </Button>
       <Button {...args} size="lg">
-        Grande (lg)
+        Large (lg)
       </Button>
     </div>
   ),
 }
 
-export const Cargando: Story = {
+export const Loading: Story = {
   args: { loading: true, children: 'Guardando' },
 }
 
-export const Desactivado: Story = {
+export const Disabled: Story = {
   args: { disabled: true },
 }
 
-export const AnchoCompleto: Story = {
-  name: 'Ancho completo',
+export const FullWidth: Story = {
   args: { fullWidth: true },
   parameters: { layout: 'padded' },
 }

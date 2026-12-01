@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>
 
 export const Neutral: Story = { args: { children: 'Neutral' } }
 
-export const Tonos: Story = {
+export const Tones: Story = {
   render: (args) => (
     <div className="flex flex-wrap gap-2">
       <Badge {...args} tone="neutral">
@@ -38,8 +38,7 @@ export const Tonos: Story = {
   ),
 }
 
-export const ConIcono: Story = {
-  name: 'Con icono',
+export const WithIcon: Story = {
   render: (args) => (
     <div className="flex gap-2">
       <Badge {...args} tone="success" icon={IconCheck}>
@@ -52,14 +51,14 @@ export const ConIcono: Story = {
   ),
 }
 
-export const Tamaños: Story = {
+export const Sizes: Story = {
   render: (args) => (
     <div className="flex items-center gap-2">
       <Badge {...args} size="sm">
-        Pequeño (sm)
+        Small (sm)
       </Badge>
       <Badge {...args} size="md">
-        Mediano (md)
+        Medium (md)
       </Badge>
     </div>
   ),
