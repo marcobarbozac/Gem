@@ -59,7 +59,7 @@ export function Input({
             size={18}
             stroke={1.75}
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-500"
+            className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-gray-500"
           />
         )}
         <input
@@ -69,13 +69,13 @@ export function Input({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className={[
-            'w-full rounded-lg border bg-white px-3 text-gray-900 placeholder:text-gray-500',
+            'w-full rounded-full border bg-white px-4 text-gray-900 placeholder:text-gray-500',
             'focus:outline-2 focus:outline-offset-0',
             'disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500',
             error
               ? 'border-red-600 focus:outline-red-600'
               : 'border-gray-300 focus:border-teal-700 focus:outline-teal-700',
-            Icon ? 'pl-10' : '',
+            Icon ? 'pl-11' : '',
             sizeClasses[size],
           ].join(' ')}
           {...props}
