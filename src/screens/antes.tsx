@@ -104,7 +104,7 @@ export default function AntesScreen() {
               IA
             </Badge>
           </div>
-          <p className="truncate text-sm text-gray-600">
+          <p className="text-sm text-gray-600">
             Cuéntame cómo te sientes. No sustituye a tu médico.
           </p>
         </div>
