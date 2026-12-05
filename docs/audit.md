@@ -2,7 +2,7 @@
 
 Fecha: 5 de diciembre de 2026 · Revisado sobre `main` (commit `a6d2dfa`).
 
-Alcance: los cuatro componentes de `src/components/` (`Button`, `Input`, `Card`, `Badge`). Las historias de Storybook, la página de demostración `src/App.tsx` y el favicon quedan fuera, salvo cuando se mencionan expresamente.
+Alcance: los cuatro componentes de `src/components/` (`Button`, `Input`, `Card`, `Badge`). La sección 5 revisa además la pantalla `src/screens/antes.tsx`. Las historias de Storybook, la página Tailwind y el favicon quedan fuera, salvo cuando se mencionan expresamente.
 
 Resumen:
 
@@ -187,6 +187,93 @@ Son nombres o comportamientos que una persona o un agente no deduciría sin leer
 | 18 | **Badge** | No tiene tamaño `lg` | `sm` · `md` · `lg` como Button e Input | `<Badge size="lg">` daría error. |
 | 19 | **Todos** | Se importan por separado: `import { Button } from './components/Button'` | `import { Button } from './components'` | No hay un archivo índice que los reúna, y no tienen exportación por defecto. |
 | 20 | **Storybook** | Las historias se agrupan bajo `Componentes/…` (en español) | `Components/…` | Los nombres de las variantes y las historias están en inglés, pero el grupo del menú sigue en español. |
+
+---
+
+## 5. Prueba sin reglas
+
+Fecha: 5 de diciembre de 2026 · Revisado sobre `main` (commit `b795eb8`).
+
+**Qué se probó:** se pidió una pantalla de asistente de IA, con historial, estado vacío y campo para escribir, "usando los componentes del proyecto". No había ninguna regla sobre cómo hacerlo: ni tokens, ni guía de uso, ni convenciones de nombres. El resultado es `src/screens/antes.tsx`.
+
+**Para qué sirve esta sección:** para ver qué hace alguien (o un agente) cuando el design system no le dice nada. Cada problema de abajo es una regla que falta.
+
+Resumen:
+
+- **Casi 50 valores de Tailwind escritos a mano** en una sola pantalla: 7 colores distintos, 2 tamaños de icono en píxeles y el **primer valor arbitrario** del proyecto (`max-w-[85%]`).
+- **7 piezas copiadas en lugar de usadas.** Se repite a mano el aspecto de Card, Button e Input con pequeñas diferencias (otro tamaño, otro radio, otro relleno). Además, hay 2 componentes usados para algo que no es lo suyo.
+- **6 nombres que no siguen los de los componentes:** `waiting` en lugar de `loading`, la mezcla de español e inglés…
+
+### 5.1 Valores escritos a mano
+
+Todos están en `src/screens/antes.tsx`.
+
+| Línea | Valor | Qué es | Hallazgo |
+|---|---|---|---|
+| 97 | `max-w-3xl` | Ancho máximo de la pantalla | No hay un ancho de página común. TailwindPage usa `max-w-6xl`. |
+| 99 | `border-gray-200` `gap-3` `px-4` `py-3` | Cabecera | Es el mismo gris de borde que Card (`Card.tsx` L25 y L77), pero escrito otra vez. |
+| 102 | `text-lg` `font-semibold` | Título "Asistente" (`h1`) | No hay tamaños de título definidos. Card usa `text-base` para su título (`Card.tsx` L62). |
+| 107 | `text-sm` `text-gray-600` | Subtítulo y aviso médico | Copia el estilo de la descripción de Card (`Card.tsx` L67). |
+| 125 | `px-4` `py-6` | Zona de la conversación | |
+| 128 | `gap-6` | Separación en el estado vacío | |
+| 129 | `size-14` `rounded-full` `bg-teal-50` `text-teal-700` | Círculo del icono del estado vacío | Ver copia 2 en 5.2. |
+| 130 | `size={28}` `stroke={1.75}` | Icono del estado vacío | Tamaño de icono nuevo. Los componentes usan 12, 14, 16, 18, 20 y 22 px, y aquí aparece 28. |
+| 133 | `text-lg` `font-semibold` | Título del estado vacío (`h2`) | Mismo tamaño que el `h1` de la línea 102: dos niveles de título con el mismo aspecto. |
+| 134 | `max-w-sm` `text-sm` `text-gray-600` | Texto del estado vacío | |
+| 138 | `gap-2` | Separación entre sugerencias | |
+| 147 | `gap-4` | Separación entre mensajes | |
+| 150 | `max-w-[85%]` | Ancho máximo de un mensaje del asistente | **Primer valor arbitrario (`[…]`) del proyecto.** La auditoría de los componentes (sección 3) no encontró ninguno. |
+| 152 | `text-gray-900` | Texto del mensaje dentro de Card | **Pisa el color de Card**, que pone el contenido en `gray-700` (`Card.tsx` L74). |
+| 153 | `mt-2` `text-xs` `text-gray-500` | Línea "Asistente · 09:30" | Usa `gray-500` para texto secundario, mientras que los componentes usan `gray-600` para descripciones y ayudas (`Card.tsx` L67, `Input.tsx` L92). |
+| 157 | `max-w-[85%]` | Ancho máximo de un mensaje de la persona | El mismo valor arbitrario de la línea 150, repetido. |
+| 158 | `rounded-xl` `bg-teal-700` `px-4` `py-3` `text-sm` `text-white` | Burbuja del mensaje de la persona | Ver copia 1 en 5.2. |
+| 161 | `mt-1` `text-right` `text-xs` `text-gray-500` | Línea "Tú · 09:31" | Su margen (`mt-1`) no coincide con el de la línea del asistente (`mt-2`, L153). |
+| 176 | `border-t` `border-gray-200` `px-4` `py-3` | Zona del campo para escribir | Ver copia 4 en 5.2. |
+| 194 | `mt-2` `gap-1` `text-xs` `text-gray-500` | Aviso "Si es una urgencia, llama al 112" | Ver copia 5 en 5.2. |
+| 195 | `size={14}` `stroke={1.75}` | Icono del aviso de urgencia | |
+
+**Colores usados a mano en la pantalla:** `teal-50`, `teal-700`, `gray-200`, `gray-500`, `gray-600`, `gray-900` y `white`. Son los mismos de los componentes, pero ninguno pasa por un nombre común. Si mañana cambia el color principal, esta pantalla también habría que tocarla a mano: líneas 129 y 158.
+
+**Otros valores fijos (no visuales):** el idioma de la hora, `'es-ES'` (L51), y el retraso de la respuesta simulada, `900` ms (L86).
+
+### 5.2 Componentes copiados en vez de usados
+
+Son piezas que imitan el aspecto de un componente que ya existe, escritas a mano y con pequeñas diferencias. Cada diferencia es una inconsistencia que nadie ha decidido.
+
+| # | En `antes.tsx` | Copia de | Diferencias | Qué faltaba |
+|---|---|---|---|---|
+| 1 | **Burbuja de la persona**, L157–162 | Los colores de Button `primary` (`Button.tsx` L25: `bg-teal-700 text-white`) y el radio de Card (`Card.tsx` L47: `rounded-xl`) | Mezcla dos componentes que no tienen nada que ver con un mensaje | Un componente de mensaje, por ejemplo `ChatMessage` |
+| 2 | **Círculo del icono del estado vacío**, L129–131 | El cuadrado del icono de Card (`Card.tsx` L56–57: `size-10 rounded-lg bg-teal-50 text-teal-700`, icono de 22 px) | Tamaño `size-14` en lugar de `size-10`, `rounded-full` en lugar de `rounded-lg` e icono de 28 px en lugar de 22 | Un componente de icono con fondo (por ejemplo `IconBadge`) o un estado vacío (`EmptyState`) |
+| 3 | **Cabecera de la pantalla**, L99–120 | La cabecera de Card (`Card.tsx` L54–71): título, descripción y una acción a la derecha | El título es `h1` con `text-lg` en lugar de `text-base`, y el relleno es `px-4 py-3` en lugar de `p-5` | Un componente de cabecera de página (por ejemplo `PageHeader`) |
+| 4 | **Zona del campo para escribir**, L176 | El pie de Card (`Card.tsx` L77: `border-t border-gray-200 px-5 py-3`) | `px-4` en lugar de `px-5` | Un componente para escribir mensajes (por ejemplo `ChatComposer`) |
+| 5 | **Aviso de urgencia**, L194–197 | El mensaje de ayuda o de error de Input (`Input.tsx` L86–89 y L91–95): texto pequeño con icono | `text-xs` y `gray-500` en lugar de `text-sm` y `gray-600`. **Input ya tiene la prop `hint`**, que habría puesto este texto debajo del campo y lo habría enlazado a él para los lectores de pantalla | Usar `hint` del Input, o un componente de aviso (`Notice`) |
+| 6 | **Títulos del estado vacío**, L133–136 | El título y la descripción de Card (`Card.tsx` L62 y L67) | Título más grande (`text-lg`) y texto con ancho máximo | Un componente `EmptyState` |
+| 7 | **Línea de autor y hora**, L153 y L161 | Nada: está repetida dos veces dentro de la pantalla | `mt-2` en una y `mt-1` en la otra, y una alineada a la derecha | Que forme parte de `ChatMessage` |
+
+**Componentes usados para algo que no es lo suyo:**
+
+| En `antes.tsx` | Componente | Problema |
+|---|---|---|
+| **Mensajes del asistente**, L151–154 | Card | Card es para agrupar información (una medicación, una cita), no para un mensaje. Queda pesado (borde y relleno de 20 px) y obliga a pisar su color de texto (L152). Tampoco usa nada propio de Card (`title`, `description` ni `footer`): solo su caja. |
+| **"El asistente está escribiendo…"**, L167 | Badge | Badge es para etiquetas de estado cortas ("Tomada", "Pendiente"), no para un aviso de que algo está pasando. Un lector de pantalla lo anuncia como un mensaje más de la conversación. |
+
+### 5.3 Nombres distintos de los de los componentes
+
+| Línea | Nombre en `antes.tsx` | Nombre en los componentes | Problema |
+|---|---|---|---|
+| 57, 189 | `waiting` | `loading` (Button, `Button.tsx` L17) | El mismo concepto, "esperando una respuesta", con dos nombres. En la línea 189 se traduce de uno a otro: `loading={waiting}`. |
+| 21 | `from: 'user' \| 'assistant'` | `variant` (Button, Card) o `tone` (Badge) | Para distinguir los dos tipos de mensaje se inventa un tercer nombre. Cuando exista `ChatMessage`, habrá que decidir si es `variant`, `from` o `role`. |
+| 15 | `export const title` | `title` (prop de Card, `Card.tsx` L8) | Mismo nombre, otro significado: aquí es el nombre de la pantalla en el menú, y en Card es el título visible de la tarjeta. |
+| 54 · nombre del archivo | `AntesScreen` · `antes.tsx` · dirección `#/antes` | Componentes con nombres en inglés (`Button`, `Card`…) | Mezcla español e inglés en el código. Las variantes e historias se pasaron al inglés, pero las pantallas no tienen una regla. |
+| 98, 122, 175 | Comentarios "Cabecera", "Historial o estado vacío", "Campo para escribir" | — | Son las piezas que faltan, nombradas en español y solo en comentarios. Si se crean componentes, conviene que sus nombres (`PageHeader`, `EmptyState`, `ChatComposer`…) salgan de aquí y se decidan una vez. |
+| 56, 182 | `draft` | `value` (Input) | Es un nombre razonable dentro de la pantalla, pero el componente de escribir mensajes que falta tendrá que decidir si expone `value` o `draft`. |
+
+### Conclusiones
+
+1. **Sin reglas, la pantalla copia en lugar de reutilizar.** De las 7 piezas que faltaban, ninguna se pidió como componente. Se imitaron a mano con valores parecidos pero no iguales.
+2. **Los componentes existentes no cubren una pantalla de chat.** Faltan `ChatMessage`, `EmptyState`, `PageHeader` y `ChatComposer`, como mínimo.
+3. **Input tenía la solución para el aviso de urgencia (`hint`) y no se usó.** Con la sección 4 de esta auditoría delante, probablemente sí se habría usado. Las convenciones escritas cambian el resultado.
+4. **Aparecen el primer valor arbitrario (`max-w-[85%]`) y otro gris para el texto secundario** (`gray-500` en lugar del `gray-600` de los componentes). Sin tokens, cada pantalla añade sus propios valores.
 
 ---
 
