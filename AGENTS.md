@@ -23,3 +23,15 @@ Si una tarea parece necesitar otra dependencia, explica para qué y pide confirm
 - **Siempre en una rama con PR.** Nunca subas cambios directamente a `main`. Crea una rama, sube los cambios y abre una pull request.
 - **Explica los cambios sin jerga.** En cada PR, cuenta qué ha cambiado y por qué, de forma que lo entienda alguien que no programa. Si un término técnico es inevitable, explícalo en una frase.
 - **`package.json` y `package-lock.json` van juntos.** Si cambias `package.json`, actualiza `package-lock.json` (con `npm install`) en la misma PR.
+
+## Decisiones
+
+Las decisiones del design system viven en [`docs/adr/`](./docs/adr/). Cada una es un ADR: un documento corto que explica qué se decidió y por qué.
+
+- **Léelas antes de proponer** cualquier cambio que afecte al alcance o a los principios de gema DS.
+- **Nunca las contradigas** sin escribir antes un ADR nuevo que lo diga. Si una tarea choca con un ADR, para y avisa en vez de seguir.
+- **Cada ADR nuevo se apunta en esta lista** en la misma PR que lo crea.
+
+| ADR | Qué decide | Estado |
+|---|---|---|
+| [ADR-001 · Alcance y principios](./docs/adr/001-alcance.md) | Qué cubre gema DS y los cinco principios que se comprueban en cada PR | Aceptado |
